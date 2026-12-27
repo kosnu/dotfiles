@@ -1,6 +1,6 @@
 # dotfiles
 
-macOS 向けのシェル・Git・Vim・Starship の設定です。
+macOS 向けのシェル・Git・Vim・Starship・Codex の設定です。
 
 ## セットアップ
 
@@ -15,6 +15,26 @@ make symbolic_link # ホームディレクトリに設定をリンク
 設定を読み込むには、新しいターミナルを開きます。
 
 mise を使う場合は `~/.local/bin/mise` に導入し、新しいターミナルで `mise install` を実行します。Starship・Google Cloud SDK・Vite+ は必要に応じて別途導入します。
+
+## Codex のセットアップ
+
+Codex を使う場合は[個人向けの指示](.codex/AGENTS.override.md)と[コマンドの許可ルール](.codex/rules/aibox.rules)を確認し、初回に `make codex` を実行します。
+この2ファイルを `~/.codex/` 以下の同じ位置にリンクします。`config.toml` は初回のみコピーし、既存の通常ファイルや他のルール、スキルはそのまま残します。
+
+### aibox からの移行
+
+dotfiles の更新後、aibox から設定が削除される前に、このリポジトリのルートで次を実行します。
+`AIBOX_ROOT` は旧リンクが指す aibox の絶対パスに合わせてください。
+
+```sh
+AIBOX_ROOT="$HOME/dev/github.com/kosnu/aibox" make codex
+readlink ~/.codex/AGENTS.override.md
+readlink ~/.codex/rules/aibox.rules
+```
+
+両方の参照先が dotfiles 内の `.codex/` になったことを確認します。
+旧 `config.toml` へのリンクは、通常ファイルの `config.toml.bak` があれば復元し、なければ初期設定をコピーします。
+想定外のリンクや競合は変更前に停止します。共有スキルの導入は [aibox](https://github.com/kosnu/aibox) を参照してください。
 
 ## 設定の更新
 
@@ -39,4 +59,4 @@ gitcleanbr           # 確認後に削除
 
 ## 変更後の確認
 
-`make test` でシェル構文・補完・ブランチ削除・リンク作成を検証します。
+`make test` でシェル構文・補完・ブランチ削除・リンク作成・一時ホームでの Codex 移行を検証します。
