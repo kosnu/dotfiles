@@ -1,6 +1,6 @@
 DOTFILES_FILES := .bash_profile .bashrc .commit_template .gitconfig .profile .vimrc .zprofile .zshenv .zshrc .config/mise/config.toml
 
-.PHONY: symbolic_link init_zsh test
+.PHONY: symbolic_link init_zsh codex test
 
 symbolic_link:
 	@set -e; for file in $(DOTFILES_FILES); do \
@@ -32,6 +32,9 @@ symbolic_link:
 init_zsh:
 	brew bundle install --file="$(CURDIR)/Brewfile" --no-upgrade
 
+codex:
+	bash scripts/setup-codex.sh
+
 test:
 	zsh -n .zshrc
 	zsh -n .zprofile
@@ -44,3 +47,4 @@ test:
 	zsh tests/zshrc.zsh
 	bash tests/npm_completion.sh
 	sh tests/setup.sh
+	bash tests/codex.sh

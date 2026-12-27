@@ -1,6 +1,6 @@
 # dotfiles
 
-macOS 向けのシェル・Git・Vim・Starship の設定です。
+macOS 向けのシェル・Git・Vim・Starship・Codex の設定です。
 
 ## セットアップ
 
@@ -15,6 +15,11 @@ make symbolic_link # ホームディレクトリに設定をリンク
 設定を読み込むには、新しいターミナルを開きます。
 
 mise を使う場合は `~/.local/bin/mise` に導入し、新しいターミナルで `mise install` を実行します。Starship・Google Cloud SDK・Vite+ は必要に応じて別途導入します。
+
+## Codex のセットアップ
+
+Codex を使う場合は[個人向けの指示](.codex/AGENTS.override.md)と[コマンドの許可ルール](.codex/rules/aibox.rules)を確認し、初回に `make codex` を実行します。
+この2ファイルを `~/.codex/` 以下の同じ位置にリンクします。`config.toml` は初回のみコピーし、既存の通常ファイルや他のルール、スキルはそのまま残します。
 
 ## 設定の更新
 
@@ -39,4 +44,4 @@ gitcleanbr           # 確認後に削除
 
 ## 変更後の確認
 
-`make test` でシェル構文・補完・ブランチ削除・リンク作成を検証します。
+`make test` でシェル構文・補完・ブランチ削除・リンク作成・一時ホームでの Codex のセットアップを検証します。
